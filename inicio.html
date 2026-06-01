@@ -3,82 +3,198 @@
 <head>
     <meta charset="UTF-8">
     <title>MiniFinance - Inicio</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="resources/style.css">
+    <link rel="stylesheet" href="resources/sidebar/sidebar.css">
+    <link rel="stylesheet" href="resources/sidebar/logo.css">
+    <link rel="stylesheet" href="resources/sidebar/icono-sidebar.css">
+    <link rel="stylesheet" href="resources/sidebar/toggleButton.css">
+    <link rel="stylesheet" href="resources/footer.css">
+    <link rel="icon" href="resources/img/logo.png">
+
 </head>
 <body>
 
-<div class="layout">
-
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-        <h2>MiniFinance</h2>
-
-        <nav>
-            <ul>
-                <li><a href="inicio.html">Inicio</a></li>
-                <li><a href="simulador.html">Simulador</a></li>
-            </ul>
-        </nav>
-
-        <hr>
-
-        <section>
-            <h3>Meta</h3>
-            <input type="number" placeholder="Meta">
-            <button>Guardar</button>
-            <p>$0</p>
-        </section>
-    </aside>
-
-    <!-- MAIN -->
-    <main>
-        <header>
-            <h1>Dashboard</h1>
-        </header>
-
-        <!-- Resumen (sin lógica todavía) -->
-        <section>
-            <h2>Resumen</h2>
-            <p>Ingresos: $0</p>
-            <p>Gastos: $0</p>
-            <p>Saldo: $0</p>
-        </section>
-
-        <hr>
-
-        <!-- 🔥 LO IMPORTANTE: DOS COLUMNAS -->
-        <div class="contenedor-movimientos">
-
-            <!-- IZQUIERDA -->
-            <section class="panel">
-                <h2>Agregar movimiento</h2>
-
-                <form onsubmit="agregarMovimiento(); return false;">
+        <!-- 🔹 SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <h1>
+                    <span class="mini">Mini</span><span class="finance">Finance</span>
+                </h1>
+            </div>
+            <!-- Navegación -->
+            <nav>
+                <ul>
+                    <li><a href="inicio.html">
+                            <span class="icono-inicio"></span>
+                            Inicio
+                        </a></li>
+                    <li><a href="simulador.html" class="active">
+                            <span class="icono-simulador"></span>
+                            Simulador
+                        </a></li>
+                    <li><a href="resumen.html">
+                            <span class="icono-resumen"></span>
+                Resumen
+            </a>
+        </li>
+                </ul>
+            </nav>
+            <hr>
+            <!-- Meta -->
+           <section class="panel-meta-box" id="tarjeta-meta-ahorro">
+              <header class="meta--header">
+    <span class="meta-icon-design" >◎</span>
+    <h3>Meta de ahorro</h3>
+</header>
+                <article class="meta--body">
+                    <h4>Ahorrar <span id="txt-meta-nombre"></span></h4>
+                    <p class="monto-destacado-" id="metaTexto">$0</p>
                     
-                    <label>Tipo:</label>
-                    <select id="tipo">
-                        <option value="Ingreso">Ingreso</option>
-                        <option value="Gasto">Gasto</option>
-                    </select>
+                    <div class="form-meta-input">
+                        <input type="number" id="metaInput" placeholder="Ej: 500000">
+                        <button onclick="guardarMeta()">Fijar</button>
+                    </div>
 
-                    <label>Monto:</label>
-                    <input type="number" id="monto" placeholder="Monto">
+                    <div class="meta-progreso-badge">
+                        <span id="txt-meta-porcentaje">0% completado</span>
+                    </div>
 
-                    <button type="submit">Agregar</button>
-                </form>
+                    <progress id="barra-progreso-nativa" value="0" max="100"></progress>
+                    
+                    <div class="bloque-totales-meta">
+                        <span id="txt-meta-ahorrado">$0</span> ahorrado
+                        <br>
+                        de <span id="txt-meta-objetivo-fijo">$0</span>
+                    </div>
+                </article>
+
+          <footer>
+         <button onclick="abrirMenuMeta()">Configurar Meta</button>
+         </footer>
+         <div id="menuMetaDesplegable" style="display: none; margin-top: 15px; padding: 15px; background: rgba(255,255,255,0.02); border-radius: 12px; border: 1px solid var(--borde-paneles);">
+         <form onsubmit="guardarNombreMeta(event);" style="display: flex; flex-direction: column; gap: 10px;">
+            <label style="font-size: 12px; color: var(--texto-secundario);">¿Para qué querés ahorrar?</label>
+            <select id="metaCategoriaSel" onchange="controlarInputOtro()" style="width: 100%; padding: 10px; border-radius: 8px; background: var(--bg-inputs); color: var(--texto-principal); border: 1px solid var(--borde-paneles);">
+                <option value="para mi viaje">✈️ para mi viaje</option>
+                <option value="para mi proyecto">💼 para mi proyecto</option>
+                <option value="para mi cumpleaños">🎂 para mi cumpleaños</option>
+                <option value="para cambiar un dispositivo">💻 para mi tecnología</option>
+                <option value="Otro">✏️ otro </option>
+            </select>
+
+            <input type="text" id="metaNombreOtro" maxlength="15" placeholder="Ej: para mi casa" style="display: none; width: 100%; padding: 10px; border-radius: 8px; background: var(--bg-inputs); color: var(--texto-principal); border: 1px solid var(--borde-paneles);">
+
+            <button type="submit" style="width: 100%; background: #22c55e; color: white; border: none; padding: 10px; border-radius: 8px; font-weight: bold;">Confirmar Meta</button>
+        </form>
+    </div>
+</section>
+            
+            <section class="panel-control-tema" aria-label="Selector de tema visual">
+                <span id="icono-estado-tema" aria-hidden="true">☾</span>
+                <label for="input-switch-tema" class="label-tema">Modo oscuro</label>
+                <label class="switch-contenedor-estetico">
+                    <input type="checkbox" id="input-switch-tema">
+                    <span class="slider-redondeado-dinamico"></span>
+                </label>
             </section>
+        </aside>
+        <!-- 🔹 MAIN -->
+        <main>
+            <!-- Encabezado -->
+            <header>
+                <h2>Datos Financieros</h2>
+                <div class="toggleButton" id="toggleButton">
+                    <span class="line-Button"></span>
+                </div>
+            </header>
+            <button onclick="borrarTodo()">🗑️ Resetear datos</button>
+            <!-- Datos financieros -->
+            <section>
+                <p>Ingresos: $<span id="ingresos">0</span></p>
+                <p>Gastos: $<span id="gastos">0</span></p>
+                <p>Saldo: $<span id="saldo">0</span></p>
 
-            <!-- DERECHA -->
-            <section class="panel">
-                <h2>Movimientos recientes</h2>
-                <div id="listaMovimientos"></div>
+                <div id="alertas"></div>
             </section>
 
         </div>
     </main>
 
+        <form onsubmit="agregarMovimiento(); return false;">
+            <label>Tipo:</label>
+            <div class="tipo-toggle">
+
+    <button 
+        type="button" 
+        class="activo" 
+        id="btnIngreso">
+        Ingreso
+    </button>
+
+    <button 
+        type="button" 
+        id="btnGasto">
+        Gasto
+    </button>
+
 </div>
 
-<script src="main.js"></script>
+<input type="hidden" id="tipo" value="ingreso">
+
+
+                        <label>Monto:</label>
+                        <input type="number" id="monto" placeholder="Monto">
+
+                        <label>Categoría:</label>
+                        <select id="categoria">
+                            <option>Sueldo</option>
+                            <option>Comida</option>
+                            <option>Transporte</option>
+                            <option>Regalos</option>
+                            <option>Ocio</option>
+                        </select>
+
+                        <label>Frecuencia:</label>
+                        <select id="frecuencia">
+                            <option value="unico">Una vez</option>
+                            <option value="mensual">Mensual</option>
+                            <option value="semanal">Semanal</option>
+                        </select>
+
+                        <button type="submit">Agregar</button>
+                    </form>
+                </section>
+
+                     <!-- 🔹 DERECHA: MOVIMIENTOS -->
+            <section class="panel-derecho-agrupado" style="display:flex; flex-direction:column; gap:20px; flex:1;">
+                    <!-- Gráfico de Dona/Tarea de Angie -->
+                  <section class="panel panel-grafico" id="contenedor-analitica-gastos">
+                        <h2>Gastos por categoría</h2>
+                        <section class="bloque-visual-grafica" style="display:flex; justify-content:center; margin:15px 0;">
+                            <div class="wrapper-dona-grafica" style="width: 120px; height: 120px; border-radius: 50%; background: conic-gradient(#22c55e 0% 35%, #3b82f6 35% 70%, #ef4444 70% 100%); display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 10px rgba(0,0,0,0.2);">
+                                <section class="centro-vacio-dona" style="width: 85px; height: 85px; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: background-color 0.3s ease-in-out;">
+                         <small class="txt-dona-label" style="font-size:11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--texto-secundario);">Total</small>
+                            <strong id="monto-total-grafico" style="font-size:16px; color: var(--texto-principal);">$0</strong>
+                             </section>
+                            </div>
+                        </section>
+                        <ul id="leyenda-dinamica-gastos" style="list-style: none; padding: 0; margin: 0;"></ul>
+                    </section>
+
+                    <!-- Lista de Movimientos !-->
+           
+
+                <section class="panel">
+                    <div class="encabezado-movimientos">
+                        <h2>Movimientos recientes</h2>
+                        <a href="resumen.html" class="btn-ver-todos" aria-label="Ver Todos">Ver todos</a>
+                    </div>
+                    <div id="listaMovimientos"></div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+    <script type="module" src="js/main.js"></script>
 </body>
 </html>

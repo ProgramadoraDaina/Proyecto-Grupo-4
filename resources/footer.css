@@ -1,0 +1,13 @@
+.footer {
+  background:linear-gradient(180deg, #020617, #020b1a 60%, #020617);
+  color: white;
+  padding: 40px;
+  flex:1;
+}
+
+
+/* ajuste para switch */
+html[data-theme="light"] .footer { background: #e2e8f0; background-image: none; border-top: 1px solid #cbd5e1; }
+html[data-theme="light"] .footer-info p, html[data-theme="light"] .footer p { color: #0f172a; }
+html[data-theme="light"] .footer a { color: #db2777; }
+html[data-theme="light"] .footer a:hover { color: #be185d; }

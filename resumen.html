@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniFinance - Resumen Financiero </title>
+    <link rel="stylesheet" href="resources/style.css">
+    <link rel="stylesheet" href="resources/style-resumen.css">
+    <link rel="stylesheet" href="resources/sidebar/logo.css">
+    <link rel="stylesheet" href="resources/sidebar/icono-sidebar.css">
+    <link rel="stylesheet" href="resources/sidebar/toggleButton.css">
+    <link rel="stylesheet" href="resources/footer.css">
+    <link rel="stylesheet" href="resources/sidebar/sidebar.css">
+    <link rel="icon" href="resources/img/logo.png" sizes="any">
+</head>
+<body>
+    <header class="meta--header">
+                    <span class="meta-icon-design"></span>
+                <div class="toggleButton" id="toggleButton">
+                    <span class="line-Button"></span>
+                </div>
+                </header>
+
+<div class="layout">
+
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <h1>
+                    <span class="mini">Mini</span><span class="finance">Finance</span>
+                </h1>
+            </div>
+            
+            <nav>
+    
+    <ul>
+        <li>
+            <a href="inicio.html">
+                <span class="icono-inicio"></span>
+                Inicio
+            </a>
+        </li>
+        <li>
+            <a href="simulador.html">
+                <span class="icono-simulador"></span>
+                Simulador
+            </a>
+        </li>
+        <li>
+            <a href="resumen.html" class="active" id="nav-resumen">
+                <span class="icono-resumen"></span>
+                Resumen
+            </a>
+        </li>
+    </ul>
+</nav>
+<hr>
+            
+            <section class="panel-meta-box" id="tarjeta-meta-ahorro">
+                <header class="meta--header">
+                <span class="meta-icon-design">◎</span>
+                <h3>Meta de ahorro</h3>
+            </header>
+            <article class="meta--body">
+                    <h4>Ahorrar <span id="txt-meta-nombre"></span></h4>
+                    <p class="monto-destacado-" id="metaTexto">$0</p>
+                    
+                    <div class="form-meta-input">
+                        <input type="number" id="metaInput" placeholder="Ej: 500000">
+                        <button onclick="guardarMeta()">Fijar</button>
+                    </div>
+
+                    <div class="meta-progreso-badge">
+                        <span id="txt-meta-porcentaje">0% completado</span>
+                    </div>
+
+                    <progress id="barra-progreso-nativa" value="0" max="100"></progress>
+                    
+                    <div class="bloque-totales-meta">
+                        <span id="txt-meta-ahorrado">$0</span> ahorrado
+                        <br>
+                        de <span id="txt-meta-objetivo-fijo">$0</span>
+                    </div>
+                </article>
+
+<footer>
+         <button onclick="abrirMenuMeta()">Configurar Meta</button>
+         </footer>
+         <div id="menuMetaDesplegable" style="display: none; margin-top: 15px; padding: 15px; background: rgba(255,255,255,0.02); border-radius: 12px; border: 1px solid var(--borde-paneles);">
+         <form onsubmit="guardarNombreMeta(event);" style="display: flex; flex-direction: column; gap: 10px;">
+            <label style="font-size: 12px; color: var(--texto-secundario);">¿Para qué querés ahorrar?</label>
+            <select id="metaCategoriaSel" onchange="controlarInputOtro()" style="width: 100%; padding: 10px; border-radius: 8px; background: var(--bg-inputs); color: var(--texto-principal); border: 1px solid var(--borde-paneles);">
+                <option value="para mi viaje">✈️ para mi viaje</option>
+                <option value="para mi proyecto">💼 para mi proyecto</option>
+                <option value="para mi cumpleaños">🎂 para mi cumpleaños</option>
+                <option value="para cambiar un dispositivo">💻 para mi tecnología</option>
+                <option value="Otro">✏️ otro </option>
+            </select>
+
+            <input type="text" id="metaNombreOtro" maxlength="15" placeholder="Ej: para mi casa" style="display: none; width: 100%; padding: 10px; border-radius: 8px; background: var(--bg-inputs); color: var(--texto-principal); border: 1px solid var(--borde-paneles);">
+
+            <button type="submit" style="width: 100%; background: #22c55e; color: white; border: none; padding: 10px; border-radius: 8px; font-weight: bold;">Confirmar Meta</button>
+        </form>
+    </div>
+</section>
+            
+            <section class="panel-control-tema" aria-label="Selector de tema visual">
+                <span id="icono-estado-tema" aria-hidden="true">☾</span>
+                <label for="input-switch-tema" class="label-tema">Modo oscuro</label>
+                <label class="switch-contenedor-estetico">
+                    <input type="checkbox" id="input-switch-tema">
+                    <span class="slider-redondeado-dinamico"></span>
+                </label>
+            </section>
+        </aside>
+        <main>
+            <section class="contenedor-movimientos" >
+                
+                <article class="panel">
+                    <h2>Totales del Período</h2>
+                    <p class="descripcion">Resumen global de los flujos de caja acumulados en la sesión.</p>
+                    <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 15px;">
+                        <div>
+                            <span style="color: var(--texto-secundario);">Ingresos Totales:</span>
+                            <strong id="resumen-ingresos" style="color: #22c55e; float: right;">$0.00</strong>
+                        </div>
+                        <div>
+                            <span style="color: var(--texto-secundario);">Gastos Totales:</span>
+                            <strong id="resumen-gastos" style="color: #ef4444; float: right;">$0.00</strong>
+                        </div>
+                        <hr style="border: 0; border-top: 1px solid var(--borde-paneles);">
+                        <div>
+                            <span style="color: var(--texto-principal); font-weight: bold;">Balance Neto:</span>
+                            <strong id="resumen-balance" style="float: right;">$0.00</strong>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="panel">
+                    <h2>Métricas de Ahorro</h2>
+                    <p class="descripcion">Análisis de capacidad de retención de capital.</p>
+                    <div id="contenedor-analitica-gastos" style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.02); border-radius: 12px;">
+                        <span style="color: var(--texto-secundario); font-size: 14px;">Tasa de Ahorro Actual:</span>
+                        <div id="txt-tasa-ahorro" style="font-size: 24px; font-weight: bold; color: #22c55e; margin-top: 5px;">0%</div>
+                    </div>
+                </article>
+
+            </section>
+            <section class="panel resumen-panel" style="margin-top: 20px; display: flex; flex-direction: column; gap: 15px;">
+        <p>Filtra tus movimientos por categoría, tipo o fecha. Ordena por fecha y revisa las fechas de cada movimiento.</p>
+
+        <div class="resumen-filtros">
+          <div class="filtro-group">
+            <label for="tipoFiltro">Tipo de movimiento</label>
+            <select id="tipoFiltro">
+              <option value="todos">Todos</option>
+              <option value="ingreso">Ingreso</option>
+              <option value="gasto">Gasto</option>
+            </select>
+          </div>
+
+          <div class="filtro-group">
+            <label for="categoriaFiltro">Categoría</label>
+            <select id="categoriaFiltro">
+              <option value="todos">Todas</option>
+              <option value="Ocio">Ocio</option>
+              <option value="Comida">Comida</option>
+              <option value="Transporte">Transporte</option>
+              <option value="Sueldo">Sueldo</option>
+              <option value="Regalos">Regalos</option>
+            </select>
+          </div>
+
+          <div class="filtro-group">
+            <label for="orden">Ordenar por</label>
+            <select id="orden">
+              <option value="fecha_desc">Fecha (más reciente primero)</option>
+              <option value="fecha_asc">Fecha (más antiguo primero)</option>
+              <option value="monto_desc">Monto (mayor primero)</option>
+              <option value="monto_asc">Monto (menor primero)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="resumen-total" id="resumenTotal">Total visible: $0</div>
+
+        <div id="listaResumen"></div>
+        <a href="inicio.html" class="ver-mas">Volver</a>
+      </section>
+        </main>
+
+    </div>
+<script type="module" src="js/resumen.js"></script>
+<div id="alertas"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
